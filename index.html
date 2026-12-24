@@ -23,11 +23,6 @@
   .topbar nav{display:flex; gap:24px; font-size:14px}
   .shop{max-width:1040px; margin:0 auto; padding:32px 24px 0}
   .shop-head{display:flex; align-items:center; gap:20px}
-  .icon{
-    width:72px; height:72px; flex:0 0 72px; border-radius:4px;
-    background:#111; color:#fff; display:grid; place-items:center;
-    font-size:32px; font-weight:bold;
-  }
   .shop-name{font-size:24px; font-weight:bold; margin:0; line-height:1.3}
   .shop-desc{margin:4px 0 0; color:#555; font-size:14px}
   .shop-actions{margin-left:auto}
@@ -87,13 +82,7 @@
   @media (max-width:560px){
     .topbar-inner,.shop,main{padding-left:16px; padding-right:16px}
     .shop-head{gap:14px}
-    .icon{width:56px; height:56px; flex-basis:56px; font-size:24px}
-    .shop-name{font-size:20px}
-    .shop-actions{display:none}
-    .grid{grid-template-columns:repeat(2, 1fr); gap:20px 14px}
-    .tabs{gap:24px}
-  }
-</style>
+  </style>
 </head>
 <body>
 <div class="topbar">
@@ -109,7 +98,6 @@
 
 <div class="shop">
   <div class="shop-head">
-    <div class="icon">ド</div>
     <div>
       <h1 class="shop-name">ドルドの配布所</h1>
       <p class="shop-desc">作った素材とコードを置いています。利用条件は各配布ページに書いています。</p>
