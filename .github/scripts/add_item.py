@@ -111,39 +111,72 @@ def main():
   *{box-sizing:border-box}
   body{margin:0;color:#111;background:#fff;
     font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
-    line-height:1.7;font-size:15px}
-  a{color:#111}
-  .wrap{max-width:800px;margin:0 auto;padding:48px 24px 80px}
-  .back{margin:0 0 24px;font-size:14px}
-  h1{font-size:26px;margin:0}
-  h2{font-size:18px;margin:48px 0 8px;padding-bottom:8px;border-bottom:1px solid #ccc}
-  .meta{color:#666;font-size:13px;margin:8px 0 0}
-  .meta strong{font-size:15px;color:#111}
-  .preview{border:1px solid #ccc;border-radius:4px;background:#f6f6f6;
-    padding:24px;text-align:center;margin:24px 0}
-  .preview img{max-width:100%;image-rendering:pixelated}
-  .dl{display:inline-block;margin:24px 0 0;padding:8px 24px;border-radius:8px;
-    background:#175cd3;color:#fff;text-decoration:none;font-weight:bold;font-size:14px}
-  footer{margin-top:64px;padding-top:24px;border-top:1px solid #ccc;
-    color:#666;font-size:13px}
-  footer p{margin:0 0 8px}
+    line-height:1.6;font-size:15px}
+  a{color:#111;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .topbar{border-bottom:1px solid #ddd}
+  .topbar-inner{max-width:1040px;margin:0 auto;padding:12px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{font-size:18px;font-weight:bold;letter-spacing:.04em}
+  .topbar nav{display:flex;gap:24px;font-size:14px}
+  main{max-width:1040px;margin:0 auto;padding:32px 24px 80px}
+  .layout{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:start}
+  .preview{border:1px solid #ddd;border-radius:4px;background:#f5f5f5;
+    aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+  .preview img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+  h1{font-size:24px;line-height:1.4;margin:0}
+  .meta{color:#888;font-size:13px;margin:8px 0 0}
+  .price{font-size:26px;font-weight:bold;margin:20px 0 0}
+  .dl{display:block;margin:16px 0 0;padding:13px 24px;border-radius:8px;
+    background:#175cd3;color:#fff;text-align:center;font-weight:bold;font-size:16px}
+  .dl:hover{text-decoration:none;background:#124aab}
+  .shop-line{margin:20px 0 0;padding-top:16px;border-top:1px solid #ddd;
+    font-size:14px;color:#555}
+  h2{font-size:18px;margin:48px 0 8px;padding-bottom:8px;border-bottom:1px solid #ddd}
+  footer{border-top:1px solid #ddd}
+  .footer-inner{max-width:1040px;margin:0 auto;padding:24px;color:#666;font-size:13px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (max-width:760px){
+    .layout{grid-template-columns:1fr;gap:24px}
+    main{padding:24px 16px 64px}
+    .topbar-inner{padding:12px 16px}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-<p class="back"><a href="../">ドルドの配布所</a></p>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="../">ドルドの配布所</a>
+    <nav>
+      <a href="../#material">素材</a>
+      <a href="../#code">コード</a>
+      <a href="https://x.com/doldo_x" target="_blank" rel="noopener">𝕏</a>
+    </nav>
+  </div>
+</div>
+<main>
+<div class="layout">
+<div>{image_html}</div>
+<div>
 <h1>{html.escape(name)}</h1>
-<p class="meta"><strong>{html.escape(item["format"])}</strong>　{today}更新</p>
-{image_html}
+<p class="meta">{html.escape(item["format"])}　{today}更新</p>
+<p class="price">無料</p>
+<a class="dl" href="{html.escape(item["downloadUrl"])}">ダウンロード</a>
+<p class="shop-line">ドルドの配布所　<a href="https://x.com/doldo_x" target="_blank" rel="noopener">𝕏 @doldo_x</a></p>
+</div>
+</div>
+<h2>説明</h2>
 <p>{html.escape(description).replace(chr(10), "<br>")}</p>
-<p><a class="dl" href="{html.escape(item["downloadUrl"])}">ダウンロード</a></p>
 <h2>利用条件</h2>
 <p>{html.escape(terms).replace(chr(10), "<br>")}</p>
+</main>
 <footer>
-<p>再配布はしないでください。</p>
-<p>ドルドの配布所</p>
+  <div class="footer-inner">
+    <span>ドルドの配布所</span>
+    <span>再配布はしないでください。</span>
+    <a href="https://x.com/doldo_x" target="_blank" rel="noopener">𝕏 @doldo_x</a>
+  </div>
 </footer>
-</div>
 </body>
 </html>
 """
