@@ -1,20 +1,13 @@
 # ドルドの配布所
 
-素材とコードを置く静的サイトです。
+素材とコードを置く静的サイトです。公開先は https://doldo-haifujo.pages.dev です。
 
-## 物を追加する
+## 自分で追加する
 
-`index.html` の `ITEMS` に1件追加します。
+https://github.com/PlsJoin/doldo-haifujo/issues/new?template=add-item.yml
 
-- `category`: `material`（素材）、`code`（コード）
-- `downloadUrl`: 配布ファイルのURL
-- `format`: 形式と容量（例 PNG 16×16 / ZIP 2MB）
-- `url`: 配布ページのURL
-- `terms`: 再配布の可否、クレジットの要否などを必ず書く
-- `updated`: `YYYY-MM-DD`
-
-小さい配布ファイルはこのフォルダ内に置けます。大きいZIPはGitHub Releasesなどに置き、`url` にそのダウンロードURLを書きます。
+フォームに種類、名前、URL名、説明、利用条件を書き、配布ファイルを添付して送信すると、自動で一覧と配布ページが作られます。追加できるのはリポジトリの持ち主だけです。
 
 ## 公開
 
-Cloudflare Pagesにこのフォルダをそのまま公開できます。ビルドコマンドは不要で、出力先はフォルダ自体です。
+Cloudflare PagesにGitHubリポジトリを接続しています。mainにpushすると自動で反映されます。ビルドコマンドは不要です。

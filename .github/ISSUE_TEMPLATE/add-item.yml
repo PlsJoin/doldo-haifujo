@@ -1,0 +1,57 @@
+name: 配布物を追加
+description: 素材やコードを配布所に追加します
+title: "[追加] "
+labels: ["add-item"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 種類
+      options:
+        - 素材
+        - コード
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 名前
+      placeholder: 例 クリスマスケーキの画像
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: URL名
+      description: 半角英数字とハイフンだけ。ページのURLになります
+      placeholder: 例 christmas-cake
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 説明
+      placeholder: 何の素材・コードか、使い方など
+    validations:
+      required: true
+  - type: textarea
+    id: terms
+    attributes:
+      label: 利用条件
+      placeholder: 例 商用利用可。再配布禁止。クレジット不要
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: 配布ファイル
+      description: ここにファイルをドラッグするか、添付ボタンから選んでください
+    validations:
+      required: true
+  - type: textarea
+    id: image
+    attributes:
+      label: プレビュー画像
+      description: 任意。ここに画像をドラッグするか、添付ボタンから選んでください
+    validations:
+      required: false

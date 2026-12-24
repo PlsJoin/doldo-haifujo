@@ -56,7 +56,7 @@
 </footer>
 
 <script>
-const ITEMS = [];
+let ITEMS = [];
 
 function render(category, elementId) {
   const list = document.getElementById(elementId);
@@ -82,8 +82,14 @@ function render(category, elementId) {
   `).join("");
 }
 
-render("material", "materialList");
-render("code", "codeList");
+fetch("items.json")
+  .then(response => response.json())
+  .then(items => { ITEMS = items; })
+  .catch(() => { ITEMS = []; })
+  .finally(() => {
+    render("material", "materialList");
+    render("code", "codeList");
+  });
 </script>
 </body>
 </html>
