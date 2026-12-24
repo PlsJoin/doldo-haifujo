@@ -75,10 +75,7 @@ def main():
         sys.exit("そのURL名はもう使われています")
 
     file_path = download(file_url, ROOT / "files" / slug)
-    image_rel = None
-    if image_url:
-        image_path = download(image_url, ROOT / "files" / slug)
-        image_rel = f"files/{slug}/{image_path.name}"
+    image_rel = image_url
 
     today = datetime.date.today().isoformat()
     item = {
@@ -90,7 +87,7 @@ def main():
         "updated": today,
         "format": f"{file_path.suffix.lstrip('.').upper() or 'ファイル'} {size_text(file_path)}",
         "url": f"items/{slug}.html",
-        "downloadUrl": f"files/{slug}/{file_path.name}",
+        "downloadUrl": file_url,
         "image": image_rel,
     }
     items.append(item)
@@ -99,7 +96,7 @@ def main():
     )
 
     image_html = (
-        f'<p><img src="../{html.escape(image_rel)}" alt="" '
+        f'<p><img src="{html.escape(image_rel)}" alt="" '
         'style="max-width:100%;image-rendering:pixelated"></p>'
         if image_rel
         else ""
@@ -129,7 +126,7 @@ def main():
 <p class="meta">{today}更新 / {html.escape(item["format"])}</p>
 {image_html}
 <p>{html.escape(description).replace(chr(10), "<br>")}</p>
-<p><a class="dl" href="../{html.escape(item["downloadUrl"])}" download>ダウンロード</a></p>
+<p><a class="dl" href="{html.escape(item["downloadUrl"])}">ダウンロード</a></p>
 <h2>利用条件</h2>
 <p>{html.escape(terms).replace(chr(10), "<br>")}</p>
 </body>
