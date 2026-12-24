@@ -7,8 +7,9 @@
 `index.html` の `ITEMS` に1件追加します。
 
 - `category`: `material`（素材）、`code`（コード）
-- `actionLabel`: アプリは「開く」、素材とコードは「ダウンロード」
-- `url`: アプリのURL、または配布ファイルのURL
+- `downloadUrl`: 配布ファイルのURL
+- `format`: 形式と容量（例 PNG 16×16 / ZIP 2MB）
+- `url`: 配布ページのURL
 - `terms`: 再配布の可否、クレジットの要否などを必ず書く
 - `updated`: `YYYY-MM-DD`
 
