@@ -3,353 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ドルドの配布所｜素材・コード・便利アプリ</title>
-<meta name="description" content="ドルドが作った素材、コード、便利アプリを置いている場所です。">
+<title>ドルドの配布所</title>
+<meta name="description" content="ドルドが作った素材とコードの置き場です。">
 <style>
-  :root{
-    --bg:#ffffff; --surface:#ffffff; --muted-bg:#f4f4f5;
-    --text:#171717; --muted:#666666; --border:#dcdcdc;
-    --blue:#175cd3; --blue-dark:#0f4db4; --on-blue:#ffffff;
-  }
-  html[data-theme="dark"]{
-    --bg:#141414; --surface:#1c1c1c; --muted-bg:#242424;
-    --text:#f2f2f2; --muted:#a8a8a8; --border:#383838;
-    --blue:#4c8dff; --blue-dark:#6ba3ff; --on-blue:#0b1526;
-  }
-  *{box-sizing:border-box}
   body{
-    margin:0; background:var(--bg); color:var(--text);
+    margin:0 auto; max-width:720px; padding:32px 16px 64px;
+    color:#111; background:#fff;
     font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
-    line-height:1.65;
+    line-height:1.7; font-size:15px;
   }
-  a{color:var(--blue)}
-  header{
-    position:sticky; top:0; z-index:10; background:var(--bg);
-    border-bottom:1px solid var(--border);
+  h1{font-size:24px; margin:0}
+  h2{font-size:17px; margin:40px 0 8px; padding-bottom:4px; border-bottom:2px solid #111}
+  p{margin:8px 0}
+  a{color:#175cd3}
+  .sub{color:#555; margin-top:4px}
+  .nav{margin:16px 0 0; padding:0; list-style:none; display:flex; gap:16px}
+  .empty{color:#555}
+  .item{display:flex; gap:16px; padding:16px 0; border-bottom:1px solid #ddd}
+  .thumb{
+    width:96px; height:96px; flex:0 0 96px; border:1px solid #ccc;
+    background:#f4f4f4; display:grid; place-items:center; overflow:hidden;
   }
-  .header-inner{
-    max-width:1040px; margin:0 auto; padding:12px 16px;
-    display:flex; align-items:center; gap:12px;
-  }
-  .mark{
-    width:36px; height:36px; flex:0 0 36px; border:1px solid var(--border);
-    border-radius:4px; display:grid; place-items:center; color:var(--blue);
-  }
-  .site-name{font-size:18px; font-weight:700; line-height:1.3}
-  .site-sub{font-size:12px; color:var(--muted); line-height:1.3}
-  .header-spacer{flex:1}
-  .ghost-button{
-    appearance:none; border:1px solid var(--border); background:var(--surface);
-    color:var(--text); border-radius:8px; padding:7px 12px; font:inherit;
-    font-size:14px; cursor:pointer; text-decoration:none;
-  }
-  .ghost-button:hover{border-color:var(--blue); color:var(--blue)}
-  main{max-width:1040px; margin:0 auto; padding:32px 16px 56px}
-  h1{font-size:32px; line-height:1.35; margin:0 0 8px}
-  .lead{color:var(--muted); margin:0 0 24px; max-width:640px}
-  .counts{display:flex; gap:24px; flex-wrap:wrap; margin:0 0 32px}
-  .count b{font-size:28px; line-height:1.2}
-  .count span{display:block; font-size:12px; color:var(--muted)}
-  .controls{
-    display:flex; gap:16px; flex-wrap:wrap; align-items:center;
-    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
-    padding:16px 0; margin-bottom:24px;
-  }
-  .tabs{display:flex; gap:8px; flex-wrap:wrap}
-  .tab{
-    appearance:none; border:1px solid var(--border); background:var(--surface);
-    color:var(--text); border-radius:8px; padding:8px 14px; font:inherit;
-    font-size:14px; cursor:pointer;
-  }
-  .tab[aria-selected="true"]{
-    background:var(--blue); border-color:var(--blue); color:var(--on-blue);
-    font-weight:700;
-  }
-  .search{flex:1; min-width:200px; max-width:360px; margin-left:auto}
-  .search input{
-    width:100%; border:1px solid var(--border); border-radius:8px;
-    background:var(--surface); color:var(--text); font:inherit;
-    padding:8px 12px;
-  }
-  .search input:focus{outline:2px solid var(--blue); outline-offset:1px}
-  .grid{
-    display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
-    gap:16px;
-  }
-  .card{
-    border:1px solid var(--border); border-radius:4px; background:var(--surface);
-    padding:16px; display:flex; flex-direction:column; gap:8px;
-  }
-  .card-top{display:flex; align-items:center; gap:8px}
-  .badge{
-    font-size:12px; font-weight:700; color:var(--blue);
-    border:1px solid var(--blue); border-radius:999px; padding:1px 10px;
-  }
-  .updated{font-size:12px; color:var(--muted); margin-left:auto}
-  .card h2{font-size:20px; margin:0; line-height:1.4}
-  .card p{margin:0; color:var(--muted); font-size:14px; flex:1}
-  .tags{display:flex; gap:6px; flex-wrap:wrap}
-  .tag{
-    font-size:12px; color:var(--muted); background:var(--muted-bg);
-    border-radius:999px; padding:1px 10px;
-  }
-  .card-actions{display:flex; gap:8px; margin-top:8px}
-  .primary{
-    appearance:none; border:1px solid var(--blue); background:var(--blue);
-    color:var(--on-blue); border-radius:8px; padding:8px 16px; font:inherit;
-    font-size:14px; font-weight:700; cursor:pointer; text-decoration:none;
-    text-align:center;
-  }
-  .primary:hover{background:var(--blue-dark)}
-  .empty{
-    border:1px solid var(--border); border-radius:4px; padding:40px 16px;
-    text-align:center; color:var(--muted);
-  }
-  .empty b{color:var(--text); display:block; font-size:18px; margin-bottom:4px}
-  footer{
-    border-top:1px solid var(--border); color:var(--muted); font-size:13px;
-  }
-  .footer-inner{
-    max-width:1040px; margin:0 auto; padding:20px 16px;
-    display:flex; gap:16px; flex-wrap:wrap;
-  }
-  dialog{
-    border:1px solid var(--border); border-radius:4px; background:var(--surface);
-    color:var(--text); max-width:min(560px,calc(100vw - 32px)); width:100%;
-    padding:0;
-  }
-  dialog::backdrop{background:rgba(0,0,0,.45)}
-  .dialog-body{padding:24px}
-  .dialog-body h2{margin:8px 0; font-size:24px; line-height:1.4}
-  .dialog-body p{color:var(--muted)}
-  .meta{width:100%; border-collapse:collapse; margin:16px 0; font-size:14px}
-  .meta th,.meta td{
-    border-top:1px solid var(--border); padding:8px 4px; text-align:left;
-    vertical-align:top;
-  }
-  .meta th{width:112px; color:var(--muted); font-weight:400}
-  .dialog-actions{display:flex; gap:8px; justify-content:flex-end; margin-top:16px}
-  @media (max-width:640px){
-    h1{font-size:26px}
-    .search{max-width:none; margin-left:0}
-    .site-sub{display:none}
+  .thumb img{width:100%; height:100%; object-fit:contain; image-rendering:pixelated}
+  .item h3{font-size:16px; margin:0}
+  .item p{margin:4px 0; color:#333}
+  .meta{font-size:13px; color:#666}
+  footer{margin-top:56px; padding-top:16px; border-top:1px solid #ddd; color:#555; font-size:13px}
+  @media (max-width:480px){
+    body{padding-top:24px}
+    .thumb{width:72px; height:72px; flex-basis:72px}
   }
 </style>
 </head>
 <body>
-<header>
-  <div class="header-inner">
-    <div class="mark" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 9h18v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z"/>
-        <path d="M8 9V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/>
-        <path d="M3 13h18"/>
-        <path d="M10 13v2h4v-2"/>
-      </svg>
-    </div>
-    <div>
-      <div class="site-name">ドルドの配布所</div>
-      <div class="site-sub">素材・コード・便利アプリ</div>
-    </div>
-    <div class="header-spacer"></div>
-    <a class="ghost-button" href="https://x.com/doldo_x" target="_blank" rel="noopener">X</a>
-    <button class="ghost-button" id="themeButton" type="button">暗くする</button>
-  </div>
-</header>
+<h1>ドルドの配布所</h1>
+<p class="sub">作った素材とコードを置いています。</p>
+<ul class="nav">
+  <li><a href="#material">素材</a></li>
+  <li><a href="#code">コード</a></li>
+  <li><a href="https://x.com/doldo_x" target="_blank" rel="noopener">X（@doldo_x）</a></li>
+</ul>
 
-<main>
-  <h1>作った物を置いています</h1>
-  <p class="lead">素材とコードはダウンロード、便利アプリはブラウザでそのまま使えます。カテゴリを選ぶか、名前やタグで探してください。</p>
+<h2 id="material">素材</h2>
+<div id="materialList"></div>
 
-  <div class="counts" id="counts"></div>
-
-  <div class="controls">
-    <div class="tabs" role="tablist" aria-label="カテゴリ">
-      <button class="tab" type="button" data-category="all" aria-selected="true">すべて</button>
-      <button class="tab" type="button" data-category="material" aria-selected="false">素材</button>
-      <button class="tab" type="button" data-category="code" aria-selected="false">コード</button>
-      <button class="tab" type="button" data-category="app" aria-selected="false">便利アプリ</button>
-    </div>
-    <label class="search">
-      <input id="searchInput" type="search" placeholder="名前・説明・タグで検索">
-    </label>
-  </div>
-
-  <section class="grid" id="grid" aria-live="polite"></section>
-  <div class="empty" id="empty" hidden>
-    <b>まだありません</b>
-    <span id="emptyText">このカテゴリの物は準備中です。</span>
-  </div>
-</main>
+<h2 id="code">コード</h2>
+<div id="codeList"></div>
 
 <footer>
-  <div class="footer-inner">
-    <span>ドルドの配布所</span>
-    <span>利用条件は各ページに書きます。</span>
-  </div>
+  <p>利用条件は各配布ページに書きます。再配布はしないでください。</p>
+  <p>ドルドの配布所</p>
 </footer>
 
-<dialog id="detailDialog">
-  <div class="dialog-body">
-    <span class="badge" id="detailBadge"></span>
-    <h2 id="detailTitle"></h2>
-    <p id="detailDescription"></p>
-    <table class="meta">
-      <tr><th>更新日</th><td id="detailUpdated"></td></tr>
-      <tr><th>対応</th><td id="detailPlatform"></td></tr>
-      <tr><th>料金</th><td id="detailPrice"></td></tr>
-      <tr><th>利用条件</th><td id="detailTerms"></td></tr>
-    </table>
-    <div class="tags" id="detailTags"></div>
-    <div class="dialog-actions">
-      <button class="ghost-button" id="closeDialog" type="button">閉じる</button>
-      <a class="primary" id="detailAction" href="#" target="_blank" rel="noopener">開く</a>
-    </div>
-  </div>
-</dialog>
-
 <script>
-const CATEGORIES = {
-  material: "素材",
-  code: "コード",
-  app: "便利アプリ"
-};
+const ITEMS = [];
 
-const ITEMS = [
-  {
-    id: "inc-edit",
-    category: "app",
-    name: "Inc Edit",
-    description: "ブラウザで使える画像編集ツール。レイヤー、文字、図形、グラデーション、16×16ピクセルアイコン編集に対応しています。",
-    tags: ["画像編集", "アイコン", "レイヤー"],
-    updated: "2026-12-21",
-    platform: "ブラウザ（PC・スマホ）",
-    price: "無料",
-    terms: "作った画像は自由に使えます。",
-    actionLabel: "開く",
-    url: "https://inc-edit.pages.dev/"
-  }
-];
-
-let currentCategory = "all";
-let currentQuery = "";
-
-const grid = document.getElementById("grid");
-const empty = document.getElementById("empty");
-const emptyText = document.getElementById("emptyText");
-const dialog = document.getElementById("detailDialog");
-
-function formatDate(value) {
-  const [year, month, day] = value.split("-");
-  return year + "年" + Number(month) + "月" + Number(day) + "日";
-}
-
-function renderCounts() {
-  const counts = [
-    ["素材", ITEMS.filter(item => item.category === "material").length],
-    ["コード", ITEMS.filter(item => item.category === "code").length],
-    ["便利アプリ", ITEMS.filter(item => item.category === "app").length]
-  ];
-  document.getElementById("counts").innerHTML = counts.map(([label, count]) =>
-    '<div class="count"><b>' + count + '</b><span>' + label + '</span></div>'
-  ).join("");
-}
-
-function visibleItems() {
-  const query = currentQuery.trim().toLowerCase();
-  return ITEMS
-    .filter(item => currentCategory === "all" || item.category === currentCategory)
-    .filter(item => {
-      if (!query) return true;
-      const text = [item.name, item.description, CATEGORIES[item.category], ...item.tags]
-        .join(" ").toLowerCase();
-      return text.includes(query);
-    })
+function render(category, elementId) {
+  const list = document.getElementById(elementId);
+  const items = ITEMS
+    .filter(item => item.category === category)
     .sort((a, b) => b.updated.localeCompare(a.updated));
-}
 
-function render() {
-  const items = visibleItems();
-  grid.innerHTML = items.map(item => `
-    <article class="card">
-      <div class="card-top">
-        <span class="badge">${CATEGORIES[item.category]}</span>
-        <span class="updated">${formatDate(item.updated)}更新</span>
-      </div>
-      <h2>${item.name}</h2>
-      <p>${item.description}</p>
-      <div class="tags">${item.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
-      <div class="card-actions">
-        <a class="primary" href="${item.url}" target="_blank" rel="noopener">${item.actionLabel}</a>
-        <button class="ghost-button" type="button" data-detail="${item.id}">詳細</button>
+  if (items.length === 0) {
+    list.innerHTML = '<p class="empty">まだ何も置いていません。</p>';
+    return;
+  }
+
+  list.innerHTML = items.map(item => `
+    <article class="item">
+      <div class="thumb">${item.image ? `<img src="${item.image}" alt="">` : ""}</div>
+      <div>
+        <h3><a href="${item.url}">${item.name}</a></h3>
+        <p>${item.description}</p>
+        <p class="meta">${item.updated}更新 / ${item.format}</p>
+        <p><a href="${item.downloadUrl}">ダウンロード</a></p>
       </div>
     </article>
   `).join("");
-
-  empty.hidden = items.length !== 0;
-  if (items.length === 0) {
-    emptyText.textContent = currentQuery
-      ? "検索に合う物がありません。"
-      : "このカテゴリの物は準備中です。";
-  }
-
-  grid.querySelectorAll("[data-detail]").forEach(button => {
-    button.addEventListener("click", () => openDetail(button.dataset.detail));
-  });
 }
 
-function openDetail(id) {
-  const item = ITEMS.find(entry => entry.id === id);
-  if (!item) return;
-  document.getElementById("detailBadge").textContent = CATEGORIES[item.category];
-  document.getElementById("detailTitle").textContent = item.name;
-  document.getElementById("detailDescription").textContent = item.description;
-  document.getElementById("detailUpdated").textContent = formatDate(item.updated);
-  document.getElementById("detailPlatform").textContent = item.platform;
-  document.getElementById("detailPrice").textContent = item.price;
-  document.getElementById("detailTerms").textContent = item.terms;
-  document.getElementById("detailTags").innerHTML =
-    item.tags.map(tag => `<span class="tag">${tag}</span>`).join("");
-  const action = document.getElementById("detailAction");
-  action.textContent = item.actionLabel;
-  action.href = item.url;
-  dialog.showModal();
-}
-
-document.querySelectorAll(".tab").forEach(tab => {
-  tab.addEventListener("click", () => {
-    currentCategory = tab.dataset.category;
-    document.querySelectorAll(".tab").forEach(entry => {
-      entry.setAttribute("aria-selected", entry === tab ? "true" : "false");
-    });
-    render();
-  });
-});
-
-document.getElementById("searchInput").addEventListener("input", event => {
-  currentQuery = event.target.value;
-  render();
-});
-
-document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", event => {
-  if (event.target === dialog) dialog.close();
-});
-
-const themeButton = document.getElementById("themeButton");
-function setTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  themeButton.textContent = theme === "dark" ? "明るくする" : "暗くする";
-  localStorage.setItem("doldo-distribution-theme", theme);
-}
-setTheme(localStorage.getItem("doldo-distribution-theme") ||
-  (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-themeButton.addEventListener("click", () => {
-  setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-});
-
-renderCounts();
-render();
+render("material", "materialList");
+render("code", "codeList");
 </script>
 </body>
 </html>
