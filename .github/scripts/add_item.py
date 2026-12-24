@@ -96,8 +96,7 @@ def main():
     )
 
     image_html = (
-        f'<p><img src="{html.escape(image_rel)}" alt="" '
-        'style="max-width:100%;image-rendering:pixelated"></p>'
+        f'<div class="preview"><img src="{html.escape(image_rel)}" alt=""></div>'
         if image_rel
         else ""
     )
@@ -109,19 +108,45 @@ def main():
 <title>{html.escape(name)}｜ドルドの配布所</title>
 <meta name="description" content="{html.escape(description)}">
 <style>
-  body{{margin:0 auto;max-width:720px;padding:32px 16px 64px;color:#111;background:#fff;
+  *{box-sizing:border-box}
+  body{margin:0;color:#111;background:#fff;
     font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
-    line-height:1.7;font-size:15px}}
-  h1{{font-size:24px;margin:0 0 8px}}
-  h2{{font-size:17px;margin:32px 0 8px}}
-  a{{color:#175cd3}}
-  .meta{{color:#666;font-size:13px}}
-  .dl{{display:inline-block;margin:16px 0;padding:10px 20px;background:#175cd3;
-    color:#fff;text-decoration:none;font-weight:bold}}
+    line-height:1.7;font-size:15px}
+  header{background:#111;color:#fff}
+  .header-inner{max-width:880px;margin:0 auto;padding:14px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .site-name{font-size:17px;font-weight:bold;letter-spacing:.04em}
+  .site-name a{color:#fff;text-decoration:none}
+  nav{display:flex;gap:20px;font-size:14px}
+  nav a{color:#ddd;text-decoration:none}
+  main{max-width:880px;margin:0 auto;padding:40px 20px 72px}
+  h1{font-size:30px;line-height:1.3;margin:0 0 8px}
+  h2{font-size:18px;margin:40px 0 8px;padding-bottom:6px;border-bottom:2px solid #111}
+  a{color:#175cd3}
+  .meta{color:#666;font-size:13px;margin:0}
+  .dl{display:inline-block;margin:20px 0 4px;padding:11px 26px;border-radius:8px;
+    background:#175cd3;color:#fff;text-decoration:none;font-weight:bold}
+  .preview{border:1px solid #ddd;border-radius:4px;background:#f6f6f6;
+    padding:20px;text-align:center;margin:24px 0}
+  .preview img{max-width:100%;image-rendering:pixelated}
+  footer{background:#111;color:#ccc}
+  .footer-inner{max-width:880px;margin:0 auto;padding:28px 20px;font-size:13px}
+  .footer-inner p{margin:4px 0}
+  .footer-inner a{color:#fff}
 </style>
 </head>
 <body>
-<p><a href="../">ドルドの配布所</a></p>
+<header>
+  <div class="header-inner">
+    <div class="site-name"><a href="../">ドルドの配布所</a></div>
+    <nav>
+      <a href="../#material">素材</a>
+      <a href="../#code">コード</a>
+      <a href="https://x.com/doldo_x" target="_blank" rel="noopener">X</a>
+    </nav>
+  </div>
+</header>
+<main>
 <h1>{html.escape(name)}</h1>
 <p class="meta">{today}更新 / {html.escape(item["format"])}</p>
 {image_html}
@@ -129,6 +154,14 @@ def main():
 <p><a class="dl" href="{html.escape(item["downloadUrl"])}">ダウンロード</a></p>
 <h2>利用条件</h2>
 <p>{html.escape(terms).replace(chr(10), "<br>")}</p>
+</main>
+<footer>
+  <div class="footer-inner">
+    <p><strong style="color:#fff">ドルドの配布所</strong></p>
+    <p>再配布はしないでください。</p>
+    <p><a href="https://x.com/doldo_x" target="_blank" rel="noopener">X（@doldo_x）</a></p>
+  </div>
+</footer>
 </body>
 </html>
 """
