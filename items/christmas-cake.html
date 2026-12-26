@@ -60,7 +60,8 @@
   .checks label{display:flex; align-items:center; gap:10px; padding:8px 0; font-weight:700; cursor:pointer}
   .checks input{flex:none; width:18px; height:18px; margin:0; accent-color:#222}
   .dl-buttons{display:flex; gap:8px; flex-wrap:wrap}
-  .dl{padding:12px 24px; border:0; border-radius:4px; background:var(--accent); color:#fff; text-align:center; font:inherit; font-size:15px; font-weight:700; cursor:pointer}
+  .dl-size{display:block; font-size:12px; font-weight:400; opacity:.85; margin-bottom:2px}
+  .dl{padding:10px 28px; border:0; border-radius:4px; background:var(--accent); color:#fff; text-align:center; font:inherit; font-size:15px; font-weight:700; cursor:pointer}
   .dl:hover:not(:disabled){background:#e83e41}
   .dl:disabled{background:#d9d9d9; cursor:not-allowed}
   .file-note{margin:8px 0 0 2px; font-size:12px; color:var(--sub)}
@@ -146,8 +147,8 @@
       <label><input type="checkbox" id="check-terms">利用規約に同意する</label>
     </div>
     <div class="dl-buttons">
-      <button class="dl" type="button" data-version="small" disabled>16×16 ダウンロード</button>
-      <button class="dl" type="button" data-version="normal" disabled>ノーマル ダウンロード</button>
+      <button class="dl" type="button" data-version="small" disabled><span class="dl-size">16×16サイズ</span>ダウンロード開始</button>
+      <button class="dl" type="button" data-version="normal" disabled><span class="dl-size">ノーマルサイズ</span>ダウンロード開始</button>
     </div>
     <p class="file-note">christmas_cake.png（16×16）／christmas_cake_normal.png（512×512）</p>
   </div>
