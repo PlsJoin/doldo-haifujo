@@ -98,7 +98,7 @@
   .thumb{-webkit-touch-callout:none;user-select:none}
   .thumb img{pointer-events:none;-webkit-touch-callout:none;user-select:none;-webkit-user-drag:none}
   .taglist{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
-  .taglist span{border:1px solid var(--line);padding:0 6px;font-size:11px;line-height:1.8;color:var(--sub);background:#fff}
+  .taglist span{border:1px solid #ccc;border-radius:999px;padding:0 12px;font-size:12px;line-height:2;color:var(--ink);background:#fff}
   .top .about .count{min-height:1.8em}
   .item{border-color:#ccc}
   .item .name{font-size:16px}
@@ -220,7 +220,6 @@ function render() {
       <span class="thumb">${item.image ? `<img src="${escapeHtml(item.image)}" alt="" draggable="false">` : ""}</span>
       <span class="body">
         <span class="name">${escapeHtml(item.name)}</span>
-        <span class="desc">${escapeHtml(item.description)}</span>
         <span class="meta">${escapeHtml(item.updated)}更新　無料</span>
         ${(item.tags || []).length ? `<span class="taglist">${item.tags.map(t => `<span>${escapeHtml(t)}</span>`).join("")}</span>` : ""}
       </span>
