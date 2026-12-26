@@ -44,7 +44,7 @@
     #list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 12px}
     .search{width:100%; order:-1}
   }
-  .credit{position:fixed;left:0;bottom:0;z-index:60;background:#000;color:#fff;padding:9px 16px;font-size:14px;font-weight:600;pointer-events:none}
+.credit-mark{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;pointer-events:none;background:#000;color:#fff;padding:6px 12px;font-size:13px;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -122,6 +122,6 @@ fetch("items.json")
     render();
   });
 </script>
-<div class="credit">@Doldo</div>
+<div class="credit-mark">@Dold</div>
 </body>
 </html>
