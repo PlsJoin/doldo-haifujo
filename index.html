@@ -94,6 +94,12 @@
     .top .about .wrap{padding-top:40px; padding-bottom:28px}
     .top .about .terms{font-size:13px}
   }
+  .item .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .thumb{-webkit-touch-callout:none;user-select:none}
+  .thumb img{pointer-events:none;-webkit-touch-callout:none;user-select:none;-webkit-user-drag:none}
+  .taglist{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+  .taglist span{border:1px solid var(--line);padding:0 6px;font-size:11px;line-height:1.8;color:var(--sub);background:#fff}
+  .top .about .count{min-height:1.8em}
 .credit-mark{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;pointer-events:none;background:#000;color:#fff;padding:6px 12px;font-size:13px;letter-spacing:.04em}
 </style>
 </head>
@@ -113,8 +119,8 @@
   <div class="wrap">
     <div>
       <h2><span>ドルドが作った素材や</span><span>開発したコードを</span><span>公開&amp;配布中！</span></h2>
-      <p class="terms">素材は<a href="https://x.com/doldo_x" target="_blank" rel="noopener">X（@doldo_x）</a>をフォローすることで利用ができます。<br>商用利用はクレジット記載をお願いします。</p>
-      <p class="count" id="count">公開中 0件（素材 0件、コード 0件）</p>
+      <p class="terms">素材は<a href="https://x.com/doldo_x" target="_blank" rel="noopener">𝕏（@doldo_x）</a>をフォローすることで利用ができます。<br>商用利用はクレジット記載をお願いします。</p>
+      <p class="count" id="count">&nbsp;</p>
     </div>
   </div>
 </section>
@@ -199,7 +205,7 @@ function render() {
       const label = tagList().find(t => t.value === tag)?.label || tag;
       message = `「${escapeHtml(label)}」に一致するものはありませんでした。`;
     } else {
-      message = '<strong>ただいま準備中です。</strong>お知らせは<a href="https://x.com/doldo_x" target="_blank" rel="noopener">X</a>と<a href="https://t.co/amVYMp1ETL" target="_blank" rel="noopener">Discord</a>で確認できます。';
+      message = '<strong>ただいま準備中です。</strong>お知らせは<a href="https://x.com/doldo_x" target="_blank" rel="noopener">𝕏</a>と<a href="https://t.co/amVYMp1ETL" target="_blank" rel="noopener">Discord</a>で確認できます。';
     }
     list.innerHTML = `<p class="empty">${message}</p>`;
     return;
@@ -207,11 +213,12 @@ function render() {
 
   list.innerHTML = items.map(item => `
     <a class="item" href="${escapeHtml(item.url)}">
-      <span class="thumb">${item.image ? `<img src="${escapeHtml(item.image)}" alt="">` : ""}</span>
+      <span class="thumb">${item.image ? `<img src="${escapeHtml(item.image)}" alt="" draggable="false">` : ""}</span>
       <span class="body">
         <span class="name">${escapeHtml(item.name)}</span>
         <span class="desc">${escapeHtml(item.description)}</span>
         <span class="meta">${escapeHtml(LABELS[item.category] || "")}　${escapeHtml(item.format)}　${escapeHtml(item.updated)}更新　無料</span>
+        ${(item.tags || []).length ? `<span class="taglist">${item.tags.map(t => `<span>${escapeHtml(t)}</span>`).join("")}</span>` : ""}
       </span>
       <span class="get">ダウンロード</span>
     </a>
@@ -220,6 +227,13 @@ function render() {
 
 searchInput.addEventListener("input", render);
 renderTags();
+
+document.addEventListener("contextmenu", event => {
+  if (event.target.closest(".thumb")) event.preventDefault();
+});
+document.addEventListener("dragstart", event => {
+  if (event.target.closest(".thumb")) event.preventDefault();
+});
 
 fetch("items.json")
   .then(response => response.json())
