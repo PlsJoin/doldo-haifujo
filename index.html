@@ -221,7 +221,7 @@ function render() {
       <span class="body">
         <span class="name">${escapeHtml(item.name)}</span>
         <span class="desc">${escapeHtml(item.description)}</span>
-        <span class="meta">${escapeHtml(LABELS[item.category] || "")}　${escapeHtml(item.format)}　${escapeHtml(item.updated)}更新　無料</span>
+        <span class="meta">${escapeHtml(item.updated)}更新　無料</span>
         ${(item.tags || []).length ? `<span class="taglist">${item.tags.map(t => `<span>${escapeHtml(t)}</span>`).join("")}</span>` : ""}
       </span>
       <span class="get">ダウンロード</span>
