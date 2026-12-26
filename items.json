@@ -1,7 +1,7 @@
 [
   {
     "name": "クリスマスケーキ",
-    "description": "Minecraft Bedrock向けの16×16アイテム用テクスチャです。白いクリームのケーキに赤い実と緑の葉を付けました。背景透過PNGで、そのまま textures/items に置いて使えます。",
+    "description": "Minecraft Bedrock向けの16×16アイテム用テクスチャです。",
     "category": "material",
     "format": "PNG",
     "updated": "2026-12-26",
