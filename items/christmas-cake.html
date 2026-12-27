@@ -189,12 +189,18 @@ followCheck.addEventListener("change", () => {
 termsCheck.addEventListener("change", updateButton);
 
 dlButtons.forEach(button => button.addEventListener("click", () => {
+  const file = FILES[button.dataset.version];
+  const bytes = atob(file.href.split(",")[1]);
+  const data = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) data[i] = bytes.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([data], { type: "image/png" }));
   const link = document.createElement("a");
-  link.href = FILES[button.dataset.version].href;
-  link.download = FILES[button.dataset.version].name;
+  link.href = url;
+  link.download = file.name;
   document.body.appendChild(link);
   link.click();
   link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 }));
 
 document.addEventListener("contextmenu", event => {
